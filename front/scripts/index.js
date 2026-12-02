@@ -20,6 +20,7 @@ async function criar(){
     const data = await response.json()
     const resultado = document.getElementById('resultado');
     resultado.innerText = data.message
+    if (response.ok) await buscarTodos()
 }
 
 async function buscarTodos(){
@@ -32,7 +33,7 @@ async function buscarTodos(){
 
     data.pessoas.forEach(pessoa => {
         const li = document.createElement("li")
-        li.innerText = "ID: "+ pessoa.id + " Nome do produto: "+ pessoa.produto + " Quantidade no estoque: " + pessoa.qtd + " Nome do responsável: "+ pessoa.responsavel + " Tipo de movimentação: " + pessoa.tipoMovimentacao
+        li.innerText = "ID: "+ pessoa.id + " Nome do produto: "+ pessoa.produto + " Quantidade da movimentação: " + pessoa.qtd + " Estoque atual: " + pessoa.estoqueAtual + " Nome do responsável: "+ pessoa.responsavel + " Tipo de movimentação: " + pessoa.tipoMovimentacao
         lista.appendChild(li)
     })
 }
@@ -51,13 +52,17 @@ async function alterar(){
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ id, produto, qtd, tipoMovimentacao, responsavel})
+            body: JSON.stringify(Object.fromEntries(
+                Object.entries({ produto, qtd, responsavel, tipoMovimentacao })
+                    .filter(([, valor]) => valor !== '')
+            ))
         }
     )
     
     const data = await response.json()
     const resultado = document.getElementById('resultado');
     resultado.innerText = data.message
+    if (response.ok) await buscarTodos()
 }
 
 async function deletar(){
@@ -76,4 +81,5 @@ async function deletar(){
     const data = await response.json()
     const resultado = document.getElementById('resultado');
     resultado.innerText = data.message
+    if (response.ok) await buscarTodos()
 }

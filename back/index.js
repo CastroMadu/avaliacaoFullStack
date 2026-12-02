@@ -8,7 +8,7 @@ const port = 3000;
 app.use(express.json());
 app.use(cors());
 
-function normalizarMovimentacao(tipo) {
+function normalizarMovimentacao(tipo) { // pra conseguir considerar a palavra escrita de várias formas 
     if (typeof tipo !== 'string') return tipo;
     const tipoNormalizado = tipo.trim().toLowerCase();
     if (tipoNormalizado === 'entrada') return 'Entrada';
@@ -76,7 +76,29 @@ app.post('/api/v1/pessoa', (req, res) => {
 
 // R
 app.get('/api/v1/pessoas', (req, res) => {
-    res.send({ pessoas: db });
+    const estoques = {};
+
+    for (const movimentacao of db) {
+        const produto = movimentacao.produto;
+        const quantidade = Number(movimentacao.qtd);
+
+        if (estoques[produto] === undefined) {
+            estoques[produto] = 0;
+        }
+
+        if (movimentacao.tipoMovimentacao === 'Entrada') {
+            estoques[produto] += quantidade;
+        } else if (movimentacao.tipoMovimentacao === 'Saida') {
+            estoques[produto] -= quantidade;
+        }
+    }
+
+    const pessoas = db.map(movimentacao => ({
+        ...movimentacao,
+        estoqueAtual: estoques[movimentacao.produto]
+    }));
+
+    res.send({ pessoas });
 });
 
 // R
@@ -97,9 +119,7 @@ app.put('/api/v1/pessoa/:id', (req, res) => {
     const index = db.findIndex(p => p.id == id);
     const pessoa = db[index];
     const { produto, qtd, responsavel } = req.body;
-    const tipoMovimentacao = req.body.tipoMovimentacao !== undefined
-        ? normalizarMovimentacao(req.body.tipoMovimentacao)
-        : undefined;
+    const tipoMovimentacao = req.body.tipoMovimentacao !== undefined ? normalizarMovimentacao(req.body.tipoMovimentacao): undefined;
     if (index === -1) {
         return res.status(404).send({
             message: 'Produto não encontrado.'
