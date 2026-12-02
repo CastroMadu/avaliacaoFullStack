@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Usuários</title>
+    <link rel="stylesheet" href="styles/estilo.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="app">
+       <header class="cabecalho">
+        <h1>Lojinha da Madu</h1>
+        <p>Estoque de produtos</p>
+       </header>
+
+       <section>
+        <div>
+            <span class="minititulo">Insira o dados do produto</span>
+            <h2>Gerenciar produtos</h2>
+        </div>
+
+        <div class="fields">
+            <label class="field">
+                <span>ID:</span>
+                <input type="text" id="id" placeholder="Ex: 007" autocomplete="off">
+            </label>
+            <br>
+            <label class="field">
+                <span>Produto:</span>
+                <input type="text" id="produto" placeholder="Ex: Bola" autocomplete="off">
+            </label>
+            <br>
+            <label class="field">
+                <span>Quantidade:</span>
+                <input type="text" id="qtd" placeholder="Ex: 25 unidades" autocomplete="off">
+            </label>
+            <br>
+            <label class="field"> 
+                <span>Tipo de movimentação: </span>
+                <select id="tipoMovimentacao">
+                    <option value="">Selecione</option>
+                    <option value="Entrada">Entrada</option>
+                    <option value="Saida">Saída</option>
+                </select>
+                </label>
+            <br>
+            <label class="field">
+                <span>Responsável:</span>
+                <input type="text" id="responsavel" placeholder="Ex: Maria Castro" autocomplete="off">
+            </label>
+            <br>
+        </div>
+
+        <div class="action">
+            <button class="primary" type="button" onclick="criar()">Cadastrar produto</button>
+            <button class="secondary" type="button" onclick="buscarTodos()">Buscar produto</button>
+            <button class="secondary" type="button" onclick="alterar()">Alterar produto</button>
+            <button class="danger" type="button" onclick="deletar()">Deletar produto</button>
+        </div>
+
+        <p class="feedback" id="resultado"></p>
+       </section>
+    
+       <section>
+            <div>
+                <span class="minititulo">Cadastrados</span>
+                <h2>Lista de Produtos</h2>
+            </div>
+            <ul id="listaProdutos"></ul>
+       </section>
+    </main>
+
+
+    <script src="scripts/index.js"></script>
+</body>
+</html>
